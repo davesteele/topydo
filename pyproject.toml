@@ -10,7 +10,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "topydo"
-version = "0.16"
+version = "0.17"
 description = "advanced todo.txt terminal utility for managing tasks"
 readme = "README.md"
 requires-python = ">=3.9"
