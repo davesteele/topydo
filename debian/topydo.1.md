@@ -23,7 +23,7 @@ managing a common tasking file.
 
 ## OPTIONS
 
-_--info_
+_\-\-info_
 : Print out current configuration information for topydo, including the path
 the executable and the tasking file.
 
