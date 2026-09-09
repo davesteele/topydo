@@ -1,3 +1,13 @@
+0.17
+----
+
+* Change build backend to poetry.
+* Update GitHub CI.
+* Add filter importance.
+* Remove deprecated calls.
+* Add task id to json output.
+
+
 0.16
 ----
 

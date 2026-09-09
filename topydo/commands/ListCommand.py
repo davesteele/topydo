@@ -69,7 +69,7 @@ class ListCommand(ExpressionCommand):
             elif opt == '-f':
                 if value == 'json':
                     from topydo.lib.printers.Json import JsonPrinter
-                    self.printer = JsonPrinter()
+                    self.printer = JsonPrinter(self.todolist)
                 elif value == 'ical':
                     if self._poke_icalendar():
                         from topydo.lib.printers.Ical import IcalPrinter
@@ -108,7 +108,7 @@ class ListCommand(ExpressionCommand):
         """
         Additional filters to:
             - select particular todo items given with the -i flag,
-            - hide appropriately tagged items in the absense of the -x flag.
+            - hide appropriately tagged items in the absence of the -x flag.
         """
         filters = super()._filters()
 
