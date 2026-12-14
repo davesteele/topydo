@@ -1,8 +1,6 @@
 #!/usr/bin/make -f
 
 export PYBUILD_NAME=topydo
-export PYBUILD_INSTALL_ARGS=--install-lib=/usr/share/topydo\
-    --install-scripts=/usr/share/topydo
 export PYBUILD_DISABLE_python2=1
 
 manpages = $(shell (ls debian/*.md | sed 's/.md//'))
@@ -22,7 +20,6 @@ execute_after_dh_auto_install:
 	cp debian/topydo.conf debian/topydo/etc/
 	find debian/topydo -name \*.pyc -exec rm -f {} \;
 	find debian/topydo -name __pycache__ | xargs rm -rf
-	cp debian/topydo_wrapper.launch debian/topydo/usr/share/topydo/topydo_wrapper.cmd
 
 override_dh_auto_test:
 	python3 -m pytest

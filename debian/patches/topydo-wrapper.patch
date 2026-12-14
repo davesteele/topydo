@@ -1,24 +1,8 @@
 Description: Define a wrapper for topydo
 Author: David Steele <steele@debian.org>
 
+Add a wrapper for topydo to respond to an "--info" argument
 
-This was originally for a transition bug. It may not be needed anymore.
-
---- a/setup.py
-+++ b/setup.py
-@@ -50,7 +50,11 @@
-         'test': ['coverage>=4.3', 'freezegun', 'green', ICALENDAR, 'pylint>=1.7.1'],
-     },
-     entry_points={
--        'console_scripts': ['topydo.cmd=topydo.ui.UILoader:main'],
-+        'console_scripts':
-+            [
-+                'topydo.cmd=topydo.ui.UILoader:main',
-+                'topydo_wrapper.cmd=topydo_wrapper:main',
-+            ],
-     },
-     classifiers=[
-         "Development Status :: 5 - Production/Stable",
 --- /dev/null
 +++ b/topydo_wrapper/__init__.py
 @@ -0,0 +1,2 @@
@@ -88,3 +72,14 @@ This was originally for a transition bug. It may not be needed anymore.
 +from .topydo_wrapper import main
 +
 +main()
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -48,7 +48,7 @@
+ Changelog = "https://github.com/topydo/topydo/blob/master/CHANGES.md"
+ 
+ [project.scripts]
+-topydo = "topydo.ui.UILoader:main"
++topydo = "topydo_wrapper:main"
+ 
+ [tool.poetry]
+ package-mode = true

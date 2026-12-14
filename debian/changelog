@@ -1,3 +1,14 @@
+topydo (0.17+dfsg1-1) UNRELEASED; urgency=medium
+
+  * Fix --info in the topydo man page (Closes: 1147165).
+  * Change build backend to poetry.
+  * Update GitHub CI.
+  * Add filter importance.
+  * Remove deprecated calls.
+  * Add task id to json output.
+
+ -- David Steele <steele@debian.org>  Tue, 08 Sep 2026 22:25:50 -0400
+
 topydo (0.16+dfsg1-1) unstable; urgency=medium
 
   * Add a 'modify' command.
